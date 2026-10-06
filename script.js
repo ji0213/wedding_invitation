@@ -741,7 +741,7 @@ window.uploadPhotos = async function(e){
     const file = selectedPhotoFiles[i];
     const percent = Math.round(((i) / selectedPhotoFiles.length) * 100);
     progressFill.style.width = percent + '%';
-    progressText.textContent = "업로드 중... (" + (i+1) + "/" + selectedPhotoFiles.length + ")";
+    progressText.textContent = "업로드 중...";
     const lockMsg = document.getElementById('uploadLockMsg');
     if(lockMsg) lockMsg.textContent = "업로드 중... (" + (i+1) + "/" + selectedPhotoFiles.length + ")";
 
