@@ -103,8 +103,16 @@ body{
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: blur(0px);
-  transform: scale(1.08);
+}
+.hero-photo::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,transparent 50%, #000 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,transparent 50%, #000 100%);
+  pointer-events: none;
 }
 .hero-overlay{
   position: absolute;
