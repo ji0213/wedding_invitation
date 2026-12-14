@@ -381,7 +381,7 @@ loadGuestbook();
   lb.innerHTML = `
     <button class="lb-close" aria-label="닫기">&times;</button>
     <div class="lb-track">
-      ${imgs.map(img => `<div class="lb-slide"><img src="${img.src}" alt=""></div>`).join('')}
+      ${imgs.map(img => `<div class="lb-slide"><img src="${img.src}" alt=""loading="lazy"></div>`).join('')}
         </div>
         `;
   document.body.appendChild(lb);
