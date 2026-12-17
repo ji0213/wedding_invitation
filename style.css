@@ -456,6 +456,7 @@ section{
   touch-action:pan-y;
 }
 .gallery-main img{
+  will-change: opacity;
   position: absolute;
   inset: 0;
   width: 100%;

@@ -283,18 +283,33 @@ loadGuestbook();
   window.__galleryIndex = 0;
 
   function showPhoto(i){
-    cur = i;
-    window.__galleryIndex = i;
-    main.style.opacity = 0;
-    setTimeout(() => { main.src = thumbs[i].src; main.style.opacity = 1; }, 150);
-    thumbs.forEach((t, k) => t.classList.toggle('active', k === i));
-    thumbWrap.scrollTo({
-      left: thumbs[i].offsetLeft - (thumbWrap.clientWidth - thumbs[i].clientWidth) / 2,
-      behavior: 'smooth'
-    });
-  }
+  cur = i;
+  window.__galleryIndex = i;
+  thumbs.forEach((t, k) => t.classList.toggle('active', k === i));
+  thumbWrap.scrollTo({
+    left: thumbs[i].offsetLeft - (thumbWrap.clientWidth - thumbs[i].clientWidth) / 2,
+    behavior: 'smooth'
+  });
+
+  const src = thumbs[i].src;
+  const img = new Image();
+  img.src = src;
+  main.style.opacity = 0;
+  Promise.all([
+    img.decode ? img.decode().catch(() => {}) : Promise.resolve(),
+    new Promise(r => setTimeout(r, 120))
+  ]).then(() => {
+    if(cur !== i) return;
+    main.src = src;
+    main.style.opacity = 1;
+  });
+}
   window.__galleryShow = showPhoto;
-  
+  thumbs.forEach(t => {
+    const im = new Image();
+    im.src = t.src;
+    if(im.decode) im.decode().catch(() => {});
+  }))
   thumbs.forEach((t, i) => t.addEventListener('click', () => showPhoto(i)));
 
   let sx = 0, sy = 0;
@@ -386,7 +401,7 @@ loadGuestbook();
   lb.innerHTML = `
     <button class="lb-close" aria-label="닫기">&times;</button>
     <div class="lb-track">
-      ${imgs.map(img => `<div class="lb-slide"><img src="${img.src}" alt=""loading="lazy"></div>`).join('')}
+      ${imgs.map(img => `<div class="lb-slide"><img src="${img.src}" alt=""></div>`).join('')}
         </div>
         `;
   document.body.appendChild(lb);
