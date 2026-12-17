@@ -309,7 +309,7 @@ loadGuestbook();
     const im = new Image();
     im.src = t.src;
     if(im.decode) im.decode().catch(() => {});
-  }))
+  });
   thumbs.forEach((t, i) => t.addEventListener('click', () => showPhoto(i)));
 
   let sx = 0, sy = 0;
