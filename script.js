@@ -291,7 +291,7 @@ loadGuestbook();
     behavior: 'smooth'
   });
 
-  const src = thumbs[i].src;
+  const src = thumbs[i].dataset.full || thumbs[i].src;
   const img = new Image();
   img.src = src;
   main.style.opacity = 0;
@@ -302,14 +302,11 @@ loadGuestbook();
     if(cur !== i) return;
     main.src = src;
     main.style.opacity = 1;
+    preload(i+1);
+    preload(i-1);
   });
 }
   window.__galleryShow = showPhoto;
-  thumbs.forEach(t => {
-    const im = new Image();
-    im.src = t.src;
-    if(im.decode) im.decode().catch(() => {});
-  });
   thumbs.forEach((t, i) => t.addEventListener('click', () => showPhoto(i)));
 
   let sx = 0, sy = 0;
@@ -401,7 +398,7 @@ loadGuestbook();
   lb.innerHTML = `
     <button class="lb-close" aria-label="닫기">&times;</button>
     <div class="lb-track">
-      ${imgs.map(img => `<div class="lb-slide"><img src="${img.src}" alt=""></div>`).join('')}
+      ${imgs.map(img => `<div class="lb-slide"><img src="${img.dataset.full || img.src}" alt="" loading="lazy" decoding="async"></div>`).join('')}
         </div>
         `;
   document.body.appendChild(lb);
