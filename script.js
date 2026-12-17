@@ -89,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.style.setProperty('--hero-vh',window.innerHeight + 'px');
   }
   setHeroHeight();
-  window.addEventListener('orientationchange',setHeroHeight);
   window.addEventListener('orientationchange', setHeroHeight);
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize', setHeroHeight);
@@ -102,7 +101,13 @@ const io = new IntersectionObserver((entries)=>{
   });
 }, { threshold:0.01 });
 els.forEach(el=>io.observe(el));
-
+const hero = document.querySelector('.hero');
+const petals = document.querySelector('.petals');
+if(hero && petals){
+  new IntersectionObserver(([en])=>{
+    petals.style.display = en.isIntersecting ? '' : 'none';
+  }).observe(hero);
+}
 
 function countDday() {
     const weddingDate = new Date(2027, 2, 13);
