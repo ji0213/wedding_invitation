@@ -282,7 +282,13 @@ loadGuestbook();
   
   window.__galleryIndex = 0;
 
-  function showPhoto(i){
+function preload(i){
+  const t = thumbs[(i + thumbs.length) % thumbs.length];
+  const im = new Image();
+  im.src = t.dataset.full || t.src;
+}
+
+function showPhoto(i){
   cur = i;
   window.__galleryIndex = i;
   thumbs.forEach((t, k) => t.classList.toggle('active', k === i));
@@ -290,6 +296,17 @@ loadGuestbook();
     left: thumbs[i].offsetLeft - (thumbWrap.clientWidth - thumbs[i].clientWidth) / 2,
     behavior: 'smooth'
   });
+
+  const src = thumbs[i].dataset.full || thumbs[i].src;
+  const img = new Image();
+  img.src = src;
+  (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+    if(cur !== i) return;
+    main.src = src;
+    preload(i + 1);
+    preload(i - 1);
+  });
+}
 
   const src = thumbs[i].dataset.full || thumbs[i].src;
   const img = new Image();
