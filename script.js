@@ -22,12 +22,14 @@ function lockScroll() {
   window.addEventListener('wheel', preventScroll, { passive: false });
   window.addEventListener('touchmove', preventScroll, { passive: false });
 }
+
 function setFlag(k, v){
   try{
-    localStorage.setItem(k,v);
+    localStorage.setItem(k, v);
   }catch(e){}
-  document.cookie = k + '=' + encodeURIComponent(v) + ';max-age=31536000;path=/;samesite=lax';
+  document.cookie = k + '=' + encodeURIComponent(v) + ';max-age=31536000;path=/;SameSite=Lax';
 }
+
 function getFlag(k){
   try{
     const v = localStorage.getItem(k);
@@ -36,6 +38,7 @@ function getFlag(k){
   const m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
   return m ? decodeURIComponent(m[1]) : null;
 }
+
 function unlockScroll() {
   openingScreen.style.display = 'none';
 
@@ -54,9 +57,9 @@ function unlockScroll() {
     document.body.style.removeProperty('overflow');
     return;
   }
-  setTimeout(() =>{
+  setTimeout(() => {
     document.getElementById('rsvpPopup').classList.add('show');
-  },500);
+  }, 500);
 }
 
 function playOpeningTyping() {
@@ -86,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 (function(){
   function setHeroHeight(){
-    document.documentElement.style.setProperty('--hero-vh',window.innerHeight + 'px');
+    document.documentElement.style.setProperty('--hero-vh', window.innerHeight + 'px');
   }
   setHeroHeight();
   window.addEventListener('orientationchange', setHeroHeight);
@@ -94,48 +97,51 @@ document.addEventListener("DOMContentLoaded", () => {
     window.visualViewport.addEventListener('resize', setHeroHeight);
   }
 })();
+
 const els = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
     if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold:0.01 });
-els.forEach(el=>io.observe(el));
+}, { threshold: 0.01 });
+els.forEach(el => io.observe(el));
+
 const hero = document.querySelector('.hero');
 const petals = document.querySelector('.petals');
 if(hero && petals){
-  new IntersectionObserver(([en])=>{
+  new IntersectionObserver(([en]) => {
     petals.style.display = en.isIntersecting ? '' : 'none';
   }).observe(hero);
 }
 
+
 function countDday() {
-    const weddingDate = new Date(2027, 2, 13);
-    const today = new Date();
-    today.setHours(0,0,0,0);
+  const weddingDate = new Date(2027, 2, 13);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-    const difference = weddingDate - today;
-    const dDay = Math.round(difference / (1000 * 60 * 60 * 24));
+  const difference = weddingDate - today;
+  const dDay = Math.round(difference / (1000 * 60 * 60 * 24));
 
-    const beforeElement = document.getElementById("d-day-before");
-    const numElement = document.getElementById("d-day-count");
-    const afterElement = document.getElementById("d-day-after");
+  const beforeElement = document.getElementById("d-day-before");
+  const numElement = document.getElementById("d-day-count");
+  const afterElement = document.getElementById("d-day-after");
 
-    if (beforeElement && numElement && afterElement) {
-        if (dDay > 0) {
-            beforeElement.innerText = "결혼식까지";
-            numElement.innerText = dDay;
-            afterElement.innerText = "일 남았습니다.";
-        } else if (dDay === 0) {
-            beforeElement.innerText = "";
-            numElement.innerText = "";
-            afterElement.innerText = "오늘 결혼식 당일입니다! 🎉";
-        } else {
-            beforeElement.innerText = "결혼식이 ";
-            numElement.innerText = Math.abs(dDay);
-            afterElement.innerText = "일 지났습니다.";
-        }
+  if (beforeElement && numElement && afterElement) {
+    if (dDay > 0) {
+      beforeElement.innerText = "결혼식까지";
+      numElement.innerText = dDay;
+      afterElement.innerText = "일 남았습니다.";
+    } else if (dDay === 0) {
+      beforeElement.innerText = "";
+      numElement.innerText = "";
+      afterElement.innerText = "오늘 결혼식 당일입니다! 🎉";
+    } else {
+      beforeElement.innerText = "결혼식이 ";
+      numElement.innerText = Math.abs(dDay);
+      afterElement.innerText = "일 지났습니다.";
     }
+  }
 }
 
 window.addEventListener("DOMContentLoaded", countDday);
@@ -152,7 +158,7 @@ function copyNum(btn, num){
     const original = btn.textContent;
     btn.textContent = '복사됨';
     btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
   };
   const fallback = () => {
     const t = document.createElement('textarea');
@@ -169,6 +175,7 @@ function copyNum(btn, num){
     fallback();
   }
 }
+
 
 const GB_PAGE_SIZE = 5;
 let gbAllEntries = [];
@@ -248,7 +255,7 @@ window.submitGuestbook = async function(e){
 
   const submitBtn = document.querySelector('#gbForm .rsvp-submit');
   const originalText = submitBtn ? submitBtn.textContent : '';
-  
+
   if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '전달 중...'; }
 
   try{
@@ -271,6 +278,7 @@ window.submitGuestbook = async function(e){
 loadGuestbook();
 
 
+/* 갤러리 */
 (function(){
   const main = document.getElementById('galleryMain');
   const thumbWrap = document.getElementById('galleryThumbs');
@@ -279,52 +287,54 @@ loadGuestbook();
   const thumbs = Array.from(thumbWrap.querySelectorAll('img'));
   if(thumbs.length === 0) return;
   let cur = 0;
-  
+
   window.__galleryIndex = 0;
 
-function preload(i){
-  const t = thumbs[(i + thumbs.length) % thumbs.length];
-  const im = new Image();
-  im.src = t.dataset.full || t.src;
-}
+  function preload(i){
+    const t = thumbs[(i + thumbs.length) % thumbs.length];
+    const im = new Image();
+    im.src = t.dataset.full || t.src;
+  }
 
-function showPhoto(i){
-  cur = i;
-  window.__galleryIndex = i;
-  thumbs.forEach((t, k) => t.classList.toggle('active', k === i));
-  thumbWrap.scrollTo({
-    left: thumbs[i].offsetLeft - (thumbWrap.clientWidth - thumbs[i].clientWidth) / 2,
-    behavior: 'smooth'
-  });
+  function showPhoto(i){
+    cur = i;
+    window.__galleryIndex = i;
+    thumbs.forEach((t, k) => t.classList.toggle('active', k === i));
+    thumbWrap.scrollTo({
+      left: thumbs[i].offsetLeft - (thumbWrap.clientWidth - thumbs[i].clientWidth) / 2,
+      behavior: 'smooth'
+    });
 
-  const src = thumbs[i].dataset.full || thumbs[i].src;
-  const img = new Image();
-  img.src = src;
-  (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
-    if(cur !== i) return;
-    main.src = src;
-    preload(i + 1);
-    preload(i - 1);
-  });
-}
-
+    const src = thumbs[i].dataset.full || thumbs[i].src;
+    const img = new Image();
+    img.src = src;
+    (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      if(cur !== i) return;
+      main.src = src;
+      preload(i + 1);
+      preload(i - 1);
+    });
+  }
   window.__galleryShow = showPhoto;
+
   thumbs.forEach((t, i) => t.addEventListener('click', () => showPhoto(i)));
 
   let sx = 0, sy = 0;
   main.addEventListener('touchstart', e => {
     sx = e.touches[0].clientX;
     sy = e.touches[0].clientY;
-  }, { passive:true });
+  }, { passive: true });
   main.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
-    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)*2){
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 2){
       showPhoto((cur + (dx < 0 ? 1 : -1) + thumbs.length) % thumbs.length);
     }
   });
 })();
 
+
+/* 카카오 지도 */
 (function(){
   const mapBox = document.getElementById('kakaoMap');
   if(!mapBox) return;
@@ -370,9 +380,9 @@ function showPhoto(i){
 
           const overlayContent = document.createElement('div');
           overlayContent.className = 'map-label';
-          overlayContent.textContent = window.__VENUE_NAME||'';
+          overlayContent.textContent = window.__VENUE_NAME || '';
 
-          const customOverlay = new kakao.maps.CustomOverlay({
+          new kakao.maps.CustomOverlay({
             map: map,
             position: coords,
             content: overlayContent,
@@ -389,30 +399,25 @@ function showPhoto(i){
   waitForKakao(15);
 })();
 
+
+/* 라이트박스 */
 (function(){
   const thumbWrap = document.getElementById('galleryThumbs');
   const mainImg = document.getElementById('galleryMain');
   if(!thumbWrap || !mainImg) return;
   const imgs = Array.from(thumbWrap.querySelectorAll('img'));
   if(imgs.length === 0) return;
+
   const lb = document.createElement('div');
   lb.className = 'lightbox';
   lb.innerHTML = `
     <button class="lb-close" aria-label="닫기">&times;</button>
     <div class="lb-track">
-${imgs.map(img => `<div class="lb-slide"><img data-src="${img.dataset.full || img.src}" alt="" decoding="async"></div>`).join('')}
-</div>
-`;
-  function setPosition(animate){
-  [current - 1, current, current + 1].forEach(k => {
-    const im = lbSlides[k] && lbSlides[k].querySelector('img');
-    if(im && !im.getAttribute('src')) im.src = im.dataset.src;
-  });
-  widthPx = lb.clientWidth;
-  track.style.transition = animate === false ? 'none' : 'transform 0.3s ease';
-  track.style.transform = `translateX(${-current * widthPx}px)`;
-}
+      ${imgs.map(img => `<div class="lb-slide"><img data-src="${img.dataset.full || img.src}" alt="" decoding="async"></div>`).join('')}
+    </div>
+  `;
   document.body.appendChild(lb);
+
   const track = lb.querySelector('.lb-track');
   const lbSlides = lb.querySelectorAll('.lb-slide');
   const closeBtn = lb.querySelector('.lb-close');
@@ -423,29 +428,36 @@ ${imgs.map(img => `<div class="lb-slide"><img data-src="${img.dataset.full || im
   let moved = false;
   let widthPx = 0;
 
+  function setPosition(animate){
+    [current - 1, current, current + 1].forEach(k => {
+      const im = lbSlides[k] && lbSlides[k].querySelector('img');
+      if(im && !im.getAttribute('src')) im.src = im.dataset.src;
+    });
+    widthPx = lb.clientWidth;
+    track.style.transition = animate === false ? 'none' : 'transform 0.3s ease';
+    track.style.transform = `translateX(${-current * widthPx}px)`;
+  }
+
   function open(index){
     current = index;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => setPosition(false));
   }
+
   function close(){
     lb.classList.remove('open');
-    document.body.style.overflow='';
+    document.body.style.overflow = '';
     if(window.__galleryShow) window.__galleryShow(current);
   }
-  function setPosition(animate){
-    widthPx = lb.clientWidth;
-    track.style.transition = animate === false ? 'none' : 'transform 0.3s ease';
-    track.style.transform = `translateX(${-current * widthPx}px)`;
-  }
+
   mainImg.style.cursor = 'zoom-in';
   mainImg.addEventListener('click', () => open(window.__galleryIndex || 0));
   closeBtn.addEventListener('click', close);
   lb.addEventListener('click', () => {
     if(!moved) close();
   });
-  window.addEventListener('resize',() => setPosition(false));
+  window.addEventListener('resize', () => setPosition(false));
 
   function onStart(x){
     dragging = true;
@@ -467,26 +479,29 @@ ${imgs.map(img => `<div class="lb-slide"><img data-src="${img.dataset.full || im
     const delta = currentX - startX;
     const threshold = widthPx * 0.15;
     if(delta > threshold && current > 0){
-      current -=1;
-    }else if(delta < -threshold && current < lbSlides.length -1){
-      current +=1;
+      current -= 1;
+    }else if(delta < -threshold && current < lbSlides.length - 1){
+      current += 1;
     }
     setPosition();
   }
-  track.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX),{passive:true});
-  track.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX),{passive:true});
+
+  track.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+  track.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
   track.addEventListener('touchend', onEnd);
-  track.addEventListener('mousedown', (e) => {e.preventDefault(); onStart(e.clientX);});
+  track.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX); });
   window.addEventListener('mousemove', (e) => onMove(e.clientX));
   window.addEventListener('mouseup', onEnd);
 
-  window.addEventListener('keydown', (e) =>{
-    if(!lb.classList.contains('open'))return;
-    if(e.key ==='Escape')close();
-    if(e.key === 'ArrowLeft' && current > 0){current -= 1; setPosition();}
-    if(e.key === 'ArrowRight' && current < lbSlides.length -1){current += 1; setPosition();}
+  window.addEventListener('keydown', (e) => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft' && current > 0){ current -= 1; setPosition(); }
+    if(e.key === 'ArrowRight' && current < lbSlides.length - 1){ current += 1; setPosition(); }
   });
 })();
+
+
 function toggleAccordion(id) {
   const content = document.getElementById(id);
   const header = content.previousElementSibling;
@@ -501,7 +516,7 @@ function toggleAccordion(id) {
 }
 
 function shareKakao(){
-  if(!window.Kakao|| !Kakao.isInitialized()){
+  if(!window.Kakao || !Kakao.isInitialized()){
     alert('카카오 공유를 불러오지 못했어요. 잠시후 다시 시도해 주세요.');
     return;
   }
@@ -512,14 +527,14 @@ function shareKakao(){
       description: '2027.03.13 토요일 오후 1시 엔팰리스웨딩컨벤션',
       imageUrl: 'https://ji0213.github.io/wedding_invitation/image/wedding/01.jpg',
       link: {
-        mobileWebUrl:window.location.href,
+        mobileWebUrl: window.location.href,
         webUrl: window.location.href
       }
     },
     buttons: [
       {
-        title : '청첩장 보기',
-        link:{
+        title: '청첩장 보기',
+        link: {
           mobileWebUrl: window.location.href,
           webUrl: window.location.href
         }
@@ -528,6 +543,8 @@ function shareKakao(){
   });
 }
 
+
+/* 참석 여부 팝업 */
 (function () {
   const popup = document.getElementById('rsvpPopup');
   const sheet = popup?.querySelector('.rsvp-popup-inner');
@@ -571,9 +588,7 @@ function shareKakao(){
     const deltaY = currentY - startY;
 
     if (deltaY > CLOSE_THRESHOLD) {
-      sheet.style.transition =
-        'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
-
+      sheet.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
       sheet.style.transform = 'translateY(100%)';
 
       setTimeout(() => {
@@ -582,9 +597,7 @@ function shareKakao(){
         sheet.style.transition = '';
       }, 250);
     } else {
-      sheet.style.transition =
-        'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
-
+      sheet.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
       sheet.style.transform = 'translateY(0)';
 
       setTimeout(() => {
@@ -596,17 +609,19 @@ function shareKakao(){
 
 function closeRsvpPopup(){
   document.getElementById('rsvpPopup').classList.remove('show');
-  window.removeEventListener('wheel',preventScroll);
-  window.removeEventListener('touchmove',preventScroll);
+  window.removeEventListener('wheel', preventScroll);
+  window.removeEventListener('touchmove', preventScroll);
   document.documentElement.style.removeProperty('overflow');
   document.body.style.removeProperty('overflow');
   document.body.classList.remove('scroll-locked');
 }
+
 function hideRsvpPopupToday(){
   setFlag('rsvpPopupHiddenDate', new Date().toDateString());
   closeRsvpPopup();
 }
-const RSVP_API_URL = window.__RSVP_API_URL ||'';
+
+const RSVP_API_URL = window.__RSVP_API_URL || '';
 
 window.submitRSVP = async function(e) {
   e.preventDefault();
@@ -646,7 +661,10 @@ window.submitRSVP = async function(e) {
     btnText.textContent = '참석 여부 전달하기';
     spinner.style.display = 'none';
   }
-}
+};
+
+
+/* 사진 업로드 */
 const PHOTO_API_URL = window.__PHOTO_API_URL || '';
 let selectedPhotoFiles = [];
 
@@ -658,21 +676,25 @@ function fileToBase64(file){
     reader.readAsDataURL(file);
   });
 }
+
 let uploadLockEl = null;
+
 function warnLeave(e){
   e.preventDefault();
   e.returnValue = '';
 }
+
 function lockUpload(){
   uploadLockEl = document.createElement('div');
   uploadLockEl.className = 'upload-lock';
-  uploadLockEl.innerHTML = 
-  '<div><div id = "uploadLockMsg">업로드 중 입니다.</div>' + 
-  '<div style = "font-size: 12px; opacity: 0.8; margin-top: 6px;">잠시만 기다려 주세요.</div></div>';
-  
+  uploadLockEl.innerHTML =
+    '<div><div id="uploadLockMsg">업로드 중 입니다.</div>' +
+    '<div style="font-size:12px;opacity:0.8;margin-top:6px;">잠시만 기다려 주세요.</div></div>';
+
   document.body.appendChild(uploadLockEl);
   window.addEventListener('beforeunload', warnLeave);
 }
+
 function unlockUpload(){
   if(uploadLockEl){
     uploadLockEl.remove();
@@ -680,6 +702,7 @@ function unlockUpload(){
   }
   window.removeEventListener('beforeunload', warnLeave);
 }
+
 async function resizeImage(file, max = 2000, quality = 0.85){
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
@@ -749,6 +772,7 @@ window.uploadPhotos = async function(e){
     alert('업로드 연동이 아직 설정되지 않았어요.');
     return;
   }
+
   const MAX_MB = 20;
   const bad = selectedPhotoFiles.find(f => !f.type.startsWith('image/'));
   if(bad){
@@ -757,9 +781,9 @@ window.uploadPhotos = async function(e){
   }
   const big = selectedPhotoFiles.find(f => f.size > MAX_MB * 1024 * 1024);
   if(big){
-    alert('"' + big.name + '"은(는) 용량이 너무 커요. (' + (big.size/1024/1024).toFixed(1) + 'MB, 최대 ' + MAX_MB + 'MB)');
+    alert('"' + big.name + '"은(는) 용량이 너무 커요. (' + (big.size / 1024 / 1024).toFixed(1) + 'MB, 최대 ' + MAX_MB + 'MB)');
     return;
-}
+  }
 
   btn.disabled = true;
   lockUpload();
@@ -767,11 +791,11 @@ window.uploadPhotos = async function(e){
 
   for(let i = 0; i < selectedPhotoFiles.length; i++){
     const file = selectedPhotoFiles[i];
-    const percent = Math.round(((i) / selectedPhotoFiles.length) * 100);
+    const percent = Math.round((i / selectedPhotoFiles.length) * 100);
     progressFill.style.width = percent + '%';
     progressText.textContent = "업로드 중...";
     const lockMsg = document.getElementById('uploadLockMsg');
-    if(lockMsg) lockMsg.textContent = "업로드 중... (" + (i+1) + "/" + selectedPhotoFiles.length + ")";
+    if(lockMsg) lockMsg.textContent = "업로드 중... (" + (i + 1) + "/" + selectedPhotoFiles.length + ")";
 
     try{
       const fileData = await resizeImage(file);
@@ -780,7 +804,7 @@ window.uploadPhotos = async function(e){
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
           uploaderName: uploaderName,
-          fileName: file.name.replace(/\.\w+$/,'')+'.jpg',
+          fileName: file.name.replace(/\.\w+$/, '') + '.jpg',
           mimeType: 'image/jpeg',
           fileData: fileData
         })
