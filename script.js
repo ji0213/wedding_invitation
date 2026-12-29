@@ -415,9 +415,18 @@ function showPhoto(i){
   lb.innerHTML = `
     <button class="lb-close" aria-label="닫기">&times;</button>
     <div class="lb-track">
-      ${imgs.map(img => `<div class="lb-slide"><img src="${img.dataset.full || img.src}" alt="" loading="lazy" decoding="async"></div>`).join('')}
-        </div>
-        `;
+${imgs.map(img => `<div class="lb-slide"><img data-src="${img.dataset.full || img.src}" alt="" decoding="async"></div>`).join('')}
+</div>
+`;
+  function setPosition(animate){
+  [current - 1, current, current + 1].forEach(k => {
+    const im = lbSlides[k] && lbSlides[k].querySelector('img');
+    if(im && !im.getAttribute('src')) im.src = im.dataset.src;
+  });
+  widthPx = lb.clientWidth;
+  track.style.transition = animate === false ? 'none' : 'transform 0.3s ease';
+  track.style.transform = `translateX(${-current * widthPx}px)`;
+}
   document.body.appendChild(lb);
   const track = lb.querySelector('.lb-track');
   const lbSlides = lb.querySelectorAll('.lb-slide');
