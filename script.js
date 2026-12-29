@@ -308,21 +308,6 @@ function showPhoto(i){
   });
 }
 
-  const src = thumbs[i].dataset.full || thumbs[i].src;
-  const img = new Image();
-  img.src = src;
-  main.style.opacity = 0;
-  Promise.all([
-    img.decode ? img.decode().catch(() => {}) : Promise.resolve(),
-    new Promise(r => setTimeout(r, 120))
-  ]).then(() => {
-    if(cur !== i) return;
-    main.src = src;
-    main.style.opacity = 1;
-    preload(i+1);
-    preload(i-1);
-  });
-}
   window.__galleryShow = showPhoto;
   thumbs.forEach((t, i) => t.addEventListener('click', () => showPhoto(i)));
 
