@@ -456,14 +456,12 @@ section{
   touch-action:pan-y;
 }
 .gallery-main img{
-  will-change: opacity;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
-  transition: opacity 0.15s ease;
 }
 .gallery-thumbs{
   position:relative;
